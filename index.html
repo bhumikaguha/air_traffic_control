@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ATC — Missionaries &amp; Cannibals BFS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Starfield background -->
+  <canvas id="starfield"></canvas>
+
+  <div class="hud-corner top-left">ATC-SYS v2.1</div>
+  <div class="hud-corner top-right" id="clock">00:00:00</div>
+  <div class="hud-corner bot-left">BFS ENGINE</div>
+  <div class="hud-corner bot-right">ARMED</div>
+
+  <div class="container">
+
+    <header>
+      <div class="title-block">
+        <div class="title-eyebrow">AIR TRAFFIC CONTROL SYSTEM</div>
+        <h1>MISSIONARIES <span class="amp">&amp;</span> CANNIBALS</h1>
+        <div class="title-sub">Breadth-First Search Pathfinding — Ferry Clearance Protocol</div>
+      </div>
+    </header>
+
+    <!-- Sky visual -->
+    <section class="sky-section">
+      <div class="zone zone-a">
+        <div class="zone-label">ZONE ALPHA</div>
+        <div class="zone-label-sub">Origin Airspace</div>
+        <div class="aircraft-grid" id="zone-a-grid"></div>
+        <div class="zone-count" id="zone-a-count">3M · 3C</div>
+      </div>
+
+      <div class="runway-center">
+        <div class="ferry-display">
+          <div class="ferry-plane" id="ferry-icon">✈</div>
+          <div class="ferry-label" id="ferry-label">FERRY AT ALPHA</div>
+        </div>
+        <div class="runway-strip">
+          <div class="runway-dash"></div><div class="runway-dash"></div>
+          <div class="runway-dash"></div><div class="runway-dash"></div>
+          <div class="runway-dash"></div>
+        </div>
+        <div class="radar-wrap">
+          <canvas id="radar" width="100" height="100"></canvas>
+          <div class="radar-label">RADAR</div>
+        </div>
+      </div>
+
+      <div class="zone zone-b">
+        <div class="zone-label">ZONE BRAVO</div>
+        <div class="zone-label-sub">Destination Airspace</div>
+        <div class="aircraft-grid" id="zone-b-grid"></div>
+        <div class="zone-count" id="zone-b-count">0M · 0C</div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <button class="btn btn-primary" id="btn-solve" onclick="solveBFS()">▶ RUN BFS SOLVE</button>
+      <button class="btn" id="btn-step" onclick="stepForward()" disabled>NEXT STEP →</button>
+      <button class="btn btn-auto" id="btn-auto" onclick="autoPlay()" disabled>⚡ AUTO-PLAY</button>
+      <button class="btn btn-reset" onclick="resetAll()">↺ RESET</button>
+    </section>
+
+    <!-- Info row -->
+    <section class="info-row">
+      <div class="info-card">
+        <div class="info-card-title">STEP</div>
+        <div class="info-card-value" id="step-display">0 / —</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">LAST MOVE</div>
+        <div class="info-card-value small" id="move-display">—</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">BFS STATS</div>
+        <div class="info-card-value small" id="bfs-stats">—</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">STATUS</div>
+        <div class="info-card-value small" id="status-display">STANDBY</div>
+      </div>
+    </section>
+
+    <!-- Solution path -->
+    <section class="panel">
+      <div class="panel-title">▸ BFS SOLUTION PATH</div>
+      <div id="path-display" class="path-display">Run BFS solve to generate optimal routing sequence.</div>
+    </section>
+
+    <!-- ATC Log -->
+    <section class="panel">
+      <div class="panel-title">▸ ATC TRANSMISSION LOG</div>
+      <div class="log" id="atc-log">
+        <div class="log-line warn">[ ATC ] System online. Awaiting BFS clearance command...</div>
+      </div>
+    </section>
+
+    <!-- Rules -->
+    <section class="panel rules-panel">
+      <div class="panel-title">▸ PROTOCOL RULES</div>
+      <div class="rules-grid">
+        <div class="rule"><span class="rule-num">01</span>Ferry capacity: max 2 aircraft per crossing</div>
+        <div class="rule"><span class="rule-num">02</span>At least 1 aircraft must operate the ferry</div>
+        <div class="rule"><span class="rule-num">03</span>C-class aircraft cannot outnumber M-class in any zone (if M &gt; 0)</div>
+        <div class="rule"><span class="rule-num">04</span>BFS guarantees the minimum number of crossings</div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
